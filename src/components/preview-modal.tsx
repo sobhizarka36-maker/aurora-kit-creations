@@ -14,7 +14,10 @@ export function IconPreviewModal({
   if (!icon) return null;
 
   const copySvg = () => {
-    if (!icon.svg) return toast.error("ملف SVG غير متوفر لهذه الأيقونة بعد");
+    if (!icon.svg) {
+      toast.error("ملف SVG غير متوفر لهذه الأيقونة بعد");
+      return;
+    }
     navigator.clipboard.writeText(icon.svg);
     toast.success("تم نسخ كود SVG");
   };
