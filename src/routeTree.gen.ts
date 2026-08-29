@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ColorsRouteImport } from './routes/colors'
+import { Route as IconsRouteImport } from './routes/icons'
+import { Route as SizesRouteImport } from './routes/sizes'
+import { Route as VideoTemplatesRouteImport } from './routes/video-templates'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ColorsRoute = ColorsRouteImport.update({
+  id: '/colors',
+  path: '/colors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IconsRoute = IconsRouteImport.update({
+  id: '/icons',
+  path: '/icons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SizesRoute = SizesRouteImport.update({
+  id: '/sizes',
+  path: '/sizes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoTemplatesRoute = VideoTemplatesRouteImport.update({
+  id: '/video-templates',
+  path: '/video-templates',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/colors': typeof ColorsRoute
+  '/icons': typeof IconsRoute
+  '/sizes': typeof SizesRoute
+  '/video-templates': typeof VideoTemplatesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/colors': typeof ColorsRoute
+  '/icons': typeof IconsRoute
+  '/sizes': typeof SizesRoute
+  '/video-templates': typeof VideoTemplatesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/colors': typeof ColorsRoute
+  '/icons': typeof IconsRoute
+  '/sizes': typeof SizesRoute
+  '/video-templates': typeof VideoTemplatesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/colors' | '/icons' | '/sizes' | '/video-templates'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/colors' | '/icons' | '/sizes' | '/video-templates'
+  id: '__root__' | '/' | '/colors' | '/icons' | '/sizes' | '/video-templates'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ColorsRoute: typeof ColorsRoute
+  IconsRoute: typeof IconsRoute
+  SizesRoute: typeof SizesRoute
+  VideoTemplatesRoute: typeof VideoTemplatesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/colors': {
+      id: '/colors'
+      path: '/colors'
+      fullPath: '/colors'
+      preLoaderRoute: typeof ColorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/icons': {
+      id: '/icons'
+      path: '/icons'
+      fullPath: '/icons'
+      preLoaderRoute: typeof IconsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sizes': {
+      id: '/sizes'
+      path: '/sizes'
+      fullPath: '/sizes'
+      preLoaderRoute: typeof SizesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video-templates': {
+      id: '/video-templates'
+      path: '/video-templates'
+      fullPath: '/video-templates'
+      preLoaderRoute: typeof VideoTemplatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ColorsRoute: ColorsRoute,
+  IconsRoute: IconsRoute,
+  SizesRoute: SizesRoute,
+  VideoTemplatesRoute: VideoTemplatesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
