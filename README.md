@@ -27,6 +27,19 @@ bun run typecheck
 bun run lint
 ```
 
+## النشر
+
+الموقع الحي على GitHub Pages:
+**https://sobhizarka36-maker.github.io/aurora-kit-creations/**
+
+كل دفع (push) على فرع `main` يشغّل
+[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml):
+يثبّت الاعتماديات بـ Bun، يبني نسخة ثابتة بأمر `bun run build:pages`
+(prerender لكل الصفحات تحت المسار الفرعي `/aurora-kit-creations/`)،
+ثم ينشرها بإجراءات GitHub Pages الرسمية. البناء العادي `bun run build`
+والتطوير على Lovable لا يتأثران؛ إعدادات Pages تُفعَّل فقط بمتغير
+البيئة `GITHUB_PAGES=true`.
+
 ## التقنيات
 
 - **React 19 + TypeScript** مع **TanStack Start/Router** (توجيه ملفات + SSR)
