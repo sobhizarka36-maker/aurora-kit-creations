@@ -78,10 +78,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "AuroraKit — مساعد مصممي Canva" },
-      { name: "description", content: "رفيقك الإبداعي داخل Canva — أيقونات، قوالب فيديو، ألوان، خطوط، ومقاسات… كل شي بمكان واحد." },
+      {
+        name: "description",
+        content:
+          "رفيقك الإبداعي داخل Canva — أيقونات، قوالب فيديو، ألوان، خطوط، ومقاسات… كل شي بمكان واحد.",
+      },
       { name: "author", content: "AuroraKit" },
       { property: "og:title", content: "AuroraKit — مساعد مصممي Canva" },
-      { property: "og:description", content: "رفيقك الإبداعي داخل Canva — أيقونات، قوالب فيديو، ألوان، خطوط، ومقاسات… كل شي بمكان واحد." },
+      {
+        property: "og:description",
+        content:
+          "رفيقك الإبداعي داخل Canva — أيقونات، قوالب فيديو، ألوان، خطوط، ومقاسات… كل شي بمكان واحد.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@AuroraKit" },
@@ -91,7 +99,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,

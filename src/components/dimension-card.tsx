@@ -37,7 +37,10 @@ export function DimensionCard({ preset }: { preset: DimensionPreset }) {
         <span className="font-mono text-xs text-foreground" dir="ltr">
           {preset.width} × {preset.height}
         </span>
-        <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-muted-foreground" dir="ltr">
+        <span
+          className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-muted-foreground"
+          dir="ltr"
+        >
           {ratio(preset.width, preset.height)}
         </span>
       </div>

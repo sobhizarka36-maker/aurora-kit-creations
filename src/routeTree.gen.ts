@@ -11,7 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ColorsRouteImport } from './routes/colors'
+import { Route as DownloadsRouteImport } from './routes/downloads'
+import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as IconsRouteImport } from './routes/icons'
+import { Route as IdeasRouteImport } from './routes/ideas'
+import { Route as RecentRouteImport } from './routes/recent'
 import { Route as SizesRouteImport } from './routes/sizes'
 import { Route as VideoTemplatesRouteImport } from './routes/video-templates'
 
@@ -25,9 +29,29 @@ const ColorsRoute = ColorsRouteImport.update({
   path: '/colors',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DownloadsRoute = DownloadsRouteImport.update({
+  id: '/downloads',
+  path: '/downloads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IconsRoute = IconsRouteImport.update({
   id: '/icons',
   path: '/icons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IdeasRoute = IdeasRouteImport.update({
+  id: '/ideas',
+  path: '/ideas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecentRoute = RecentRouteImport.update({
+  id: '/recent',
+  path: '/recent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SizesRoute = SizesRouteImport.update({
@@ -44,14 +68,22 @@ const VideoTemplatesRoute = VideoTemplatesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/colors': typeof ColorsRoute
+  '/downloads': typeof DownloadsRoute
+  '/favorites': typeof FavoritesRoute
   '/icons': typeof IconsRoute
+  '/ideas': typeof IdeasRoute
+  '/recent': typeof RecentRoute
   '/sizes': typeof SizesRoute
   '/video-templates': typeof VideoTemplatesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/colors': typeof ColorsRoute
+  '/downloads': typeof DownloadsRoute
+  '/favorites': typeof FavoritesRoute
   '/icons': typeof IconsRoute
+  '/ideas': typeof IdeasRoute
+  '/recent': typeof RecentRoute
   '/sizes': typeof SizesRoute
   '/video-templates': typeof VideoTemplatesRoute
 }
@@ -59,22 +91,58 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/colors': typeof ColorsRoute
+  '/downloads': typeof DownloadsRoute
+  '/favorites': typeof FavoritesRoute
   '/icons': typeof IconsRoute
+  '/ideas': typeof IdeasRoute
+  '/recent': typeof RecentRoute
   '/sizes': typeof SizesRoute
   '/video-templates': typeof VideoTemplatesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/colors' | '/icons' | '/sizes' | '/video-templates'
+  fullPaths:
+    | '/'
+    | '/colors'
+    | '/downloads'
+    | '/favorites'
+    | '/icons'
+    | '/ideas'
+    | '/recent'
+    | '/sizes'
+    | '/video-templates'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/colors' | '/icons' | '/sizes' | '/video-templates'
-  id: '__root__' | '/' | '/colors' | '/icons' | '/sizes' | '/video-templates'
+  to:
+    | '/'
+    | '/colors'
+    | '/downloads'
+    | '/favorites'
+    | '/icons'
+    | '/ideas'
+    | '/recent'
+    | '/sizes'
+    | '/video-templates'
+  id:
+    | '__root__'
+    | '/'
+    | '/colors'
+    | '/downloads'
+    | '/favorites'
+    | '/icons'
+    | '/ideas'
+    | '/recent'
+    | '/sizes'
+    | '/video-templates'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ColorsRoute: typeof ColorsRoute
+  DownloadsRoute: typeof DownloadsRoute
+  FavoritesRoute: typeof FavoritesRoute
   IconsRoute: typeof IconsRoute
+  IdeasRoute: typeof IdeasRoute
+  RecentRoute: typeof RecentRoute
   SizesRoute: typeof SizesRoute
   VideoTemplatesRoute: typeof VideoTemplatesRoute
 }
@@ -95,11 +163,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ColorsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/downloads': {
+      id: '/downloads'
+      path: '/downloads'
+      fullPath: '/downloads'
+      preLoaderRoute: typeof DownloadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/icons': {
       id: '/icons'
       path: '/icons'
       fullPath: '/icons'
       preLoaderRoute: typeof IconsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ideas': {
+      id: '/ideas'
+      path: '/ideas'
+      fullPath: '/ideas'
+      preLoaderRoute: typeof IdeasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recent': {
+      id: '/recent'
+      path: '/recent'
+      fullPath: '/recent'
+      preLoaderRoute: typeof RecentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sizes': {
@@ -122,7 +218,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ColorsRoute: ColorsRoute,
+  DownloadsRoute: DownloadsRoute,
+  FavoritesRoute: FavoritesRoute,
   IconsRoute: IconsRoute,
+  IdeasRoute: IdeasRoute,
+  RecentRoute: RecentRoute,
   SizesRoute: SizesRoute,
   VideoTemplatesRoute: VideoTemplatesRoute,
 }

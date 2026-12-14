@@ -17,9 +17,17 @@ export const Route = createFileRoute("/video-templates")({
   head: () => ({
     meta: [
       { title: "قوالب الفيديو — AuroraKit" },
-      { name: "description", content: "مكتبة قوالب فيديو احترافية للريلز والتيك توك واليوتيوب مع فلاتر النسبة والمدة والتصنيف." },
+      {
+        name: "description",
+        content:
+          "مكتبة قوالب فيديو احترافية للريلز والتيك توك واليوتيوب مع فلاتر النسبة والمدة والتصنيف.",
+      },
       { property: "og:title", content: "قوالب الفيديو — AuroraKit" },
-      { property: "og:description", content: "مكتبة قوالب فيديو احترافية للريلز والتيك توك واليوتيوب مع فلاتر النسبة والمدة والتصنيف." },
+      {
+        property: "og:description",
+        content:
+          "مكتبة قوالب فيديو احترافية للريلز والتيك توك واليوتيوب مع فلاتر النسبة والمدة والتصنيف.",
+      },
     ],
   }),
   component: VideoTemplatesPage,
@@ -60,7 +68,9 @@ function VideoTemplatesPage() {
       if (duration === "long" && t.duration <= 30) return false;
       if (onlyFavorites && !isFavorite("video-template", t.id)) return false;
       if (!q) return true;
-      return t.title.toLowerCase().includes(q) || t.tags.some((tag) => tag.toLowerCase().includes(q));
+      return (
+        t.title.toLowerCase().includes(q) || t.tags.some((tag) => tag.toLowerCase().includes(q))
+      );
     });
     return [...list].sort((a, b) =>
       sort === "title" ? a.title.localeCompare(b.title) : b.createdAt.localeCompare(a.createdAt),
@@ -69,7 +79,12 @@ function VideoTemplatesPage() {
 
   const preview = (t: VideoTemplate) => {
     setSelected(t);
-    trackView({ assetId: t.id, assetType: "video-template", title: t.title, href: "/video-templates" });
+    trackView({
+      assetId: t.id,
+      assetType: "video-template",
+      title: t.title,
+      href: "/video-templates",
+    });
   };
 
   return (
@@ -77,7 +92,7 @@ function VideoTemplatesPage() {
       <PageHeader
         title="قوالب الفيديو"
         count={videoTemplates.length}
-        description="قوالب فيديو جاهزة للاستخدام مصنّفة حسب المنصة والنسبة والمدة."
+        description="قوالب فيديو بستوري بورد كامل مصنّفة حسب المنصة والنسبة والمدة — عاين ونزّل موجز التنفيذ."
       />
 
       <FilterBar>
@@ -138,12 +153,8 @@ function VideoTemplatesPage() {
       {filtered.length === 0 ? (
         <EmptyState
           icon={<Clapperboard className="size-6" />}
-          title={videoTemplates.length === 0 ? "لا توجد قوالب بعد" : "لا توجد نتائج مطابقة"}
-          description={
-            videoTemplates.length === 0
-              ? "ستظهر قوالب الفيديو الحقيقية هنا فور ربط مكتبة الأصول. واجهة التصفّح والمعاينة والفلاتر جاهزة."
-              : "جرّب تعديل الفلاتر أو كلمات البحث."
-          }
+          title="لا توجد نتائج مطابقة"
+          description={"جرّب تعديل الفلاتر أو كلمات البحث."}
         />
       ) : (
         <>

@@ -25,7 +25,12 @@ export function ColorCard({ palette }: { palette: ColorPalette }) {
     <div
       className="group overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/40"
       onClick={() =>
-        trackView({ assetId: palette.id, assetType: "palette", title: palette.name, href: "/colors" })
+        trackView({
+          assetId: palette.id,
+          assetType: "palette",
+          title: palette.name,
+          href: "/colors",
+        })
       }
     >
       <div className="relative flex h-24">
@@ -68,7 +73,11 @@ export function ColorCard({ palette }: { palette: ColorPalette }) {
               }
               className="flex flex-1 items-center justify-center gap-1 rounded-md border border-border py-1.5 text-[11px] font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
             >
-              {copied === fmt ? <Check className="size-3 text-primary" /> : <Copy className="size-3" />}
+              {copied === fmt ? (
+                <Check className="size-3 text-primary" />
+              ) : (
+                <Copy className="size-3" />
+              )}
               {fmt}
             </button>
           ))}

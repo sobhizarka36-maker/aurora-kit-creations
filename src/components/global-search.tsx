@@ -1,13 +1,26 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Search, X, Clock, Palette, Ruler } from "lucide-react";
+import { Search, X, Clock, Palette, Ruler, Shapes, Clapperboard, Droplets } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { colorPalettes, dimensionPresets } from "@/data/assets";
+import {
+  colorPalettes,
+  dimensionPresets,
+  iconAssets,
+  videoTemplates,
+  gradientAssets,
+} from "@/data/assets";
 
 const RECENT_KEY = "aurorakit:recent-searches";
 
-type ResultCategory = "الكل" | "ألوان" | "مقاسات";
-const categories: ResultCategory[] = ["الكل", "ألوان", "مقاسات"];
+type ResultCategory = "الكل" | "أيقونات" | "قوالب فيديو" | "ألوان" | "تدرجات" | "مقاسات";
+const categories: ResultCategory[] = [
+  "الكل",
+  "أيقونات",
+  "قوالب فيديو",
+  "ألوان",
+  "تدرجات",
+  "مقاسات",
+];
 
 interface SearchResult {
   id: string;
@@ -19,6 +32,30 @@ interface SearchResult {
 }
 
 const searchable: SearchResult[] = [
+  ...iconAssets.map((i) => ({
+    id: i.id,
+    title: i.name,
+    subtitle: `أيقونة · ${i.category} · ${i.tags.join("، ")}`,
+    category: "أيقونات" as const,
+    href: "/icons",
+    icon: Shapes,
+  })),
+  ...videoTemplates.map((t) => ({
+    id: t.id,
+    title: t.title,
+    subtitle: `قالب فيديو · ${t.platform ?? t.category} · ${t.tags.join("، ")}`,
+    category: "قوالب فيديو" as const,
+    href: "/video-templates",
+    icon: Clapperboard,
+  })),
+  ...gradientAssets.map((g) => ({
+    id: g.id,
+    title: g.name,
+    subtitle: `تدرج · ${g.category} · ${g.colors.join(" ")}`,
+    category: "تدرجات" as const,
+    href: "/colors",
+    icon: Droplets,
+  })),
   ...colorPalettes.map((p) => ({
     id: p.id,
     title: p.name,
@@ -63,7 +100,12 @@ export function GlobalSearch({
   /* "/" focuses the search from anywhere */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "/" && !open && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) {
+      if (
+        e.key === "/" &&
+        !open &&
+        !(e.target instanceof HTMLInputElement) &&
+        !(e.target instanceof HTMLTextAreaElement)
+      ) {
         e.preventDefault();
         onOpenChange(true);
       }
@@ -99,11 +141,15 @@ export function GlobalSearch({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && commitSearch()}
-            placeholder="ابحث عن ألوان، مقاسات، أصول…"
+            placeholder="ابحث عن أيقونات، قوالب، ألوان، مقاسات…"
             className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
           {query && (
-            <button onClick={() => setQuery("")} aria-label="مسح البحث" className="text-muted-foreground hover:text-foreground">
+            <button
+              onClick={() => setQuery("")}
+              aria-label="مسح البحث"
+              className="text-muted-foreground hover:text-foreground"
+            >
               <X className="size-4" />
             </button>
           )}
@@ -128,7 +174,9 @@ export function GlobalSearch({
         <div className="max-h-80 overflow-y-auto p-2">
           {!query && recent.length > 0 && (
             <div className="mb-2">
-              <p className="px-2 py-1 text-[11px] font-bold text-muted-foreground">عمليات بحث سابقة</p>
+              <p className="px-2 py-1 text-[11px] font-bold text-muted-foreground">
+                عمليات بحث سابقة
+              </p>
               {recent.map((r) => (
                 <button
                   key={r}
@@ -146,13 +194,13 @@ export function GlobalSearch({
               <Search className="mx-auto mb-3 size-8 text-muted-foreground/40" />
               <p className="text-sm font-bold text-foreground">لا توجد نتائج</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                ستصبح الأيقونات وقوالب الفيديو قابلة للبحث عند إضافة مكتبة الأصول.
+                جرّب كلمة أخرى أو غيّر تصنيف البحث.
               </p>
             </div>
           ) : (
             <>
               <p className="px-2 py-1 text-[11px] text-muted-foreground">{results.length} نتيجة</p>
-              {results.map((r) => (
+              {results.slice(0, 40).map((r) => (
                 <Link
                   key={r.id}
                   to={r.href}
@@ -166,7 +214,9 @@ export function GlobalSearch({
                     <r.icon className="size-4" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-bold text-foreground">{r.title}</span>
+                    <span className="block truncate text-sm font-bold text-foreground">
+                      {r.title}
+                    </span>
                     <span className="block text-xs text-muted-foreground">{r.subtitle}</span>
                   </span>
                 </Link>

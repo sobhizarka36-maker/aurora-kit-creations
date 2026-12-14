@@ -15,9 +15,15 @@ export const Route = createFileRoute("/colors")({
   head: () => ({
     meta: [
       { title: "الألوان والتدرجات — AuroraKit" },
-      { name: "description", content: "لوحات ألوان وتدرجات جاهزة للتصميم مع نسخ فوري لصيغ HEX و RGB و CSS." },
+      {
+        name: "description",
+        content: "لوحات ألوان وتدرجات جاهزة للتصميم مع نسخ فوري لصيغ HEX و RGB و CSS.",
+      },
       { property: "og:title", content: "الألوان والتدرجات — AuroraKit" },
-      { property: "og:description", content: "لوحات ألوان وتدرجات جاهزة للتصميم مع نسخ فوري لصيغ HEX و RGB و CSS." },
+      {
+        property: "og:description",
+        content: "لوحات ألوان وتدرجات جاهزة للتصميم مع نسخ فوري لصيغ HEX و RGB و CSS.",
+      },
     ],
   }),
   component: ColorsPage,
@@ -31,28 +37,56 @@ function ColorsPage() {
   const { isFavorite } = useFavorites();
 
   const categories = useMemo(
-    () => [...new Set(colorPalettes.map((p) => p.category))].map((c) => ({ value: c, label: c })),
+    () =>
+      [...new Set([...colorPalettes, ...gradientAssets].map((p) => p.category))].map((c) => ({
+        value: c,
+        label: c,
+      })),
     [],
   );
   const styles = useMemo(
     () =>
-      [...new Set(colorPalettes.map((p) => p.style).filter(Boolean) as string[])].map((s) => ({
-        value: s,
-        label: s,
-      })),
+      [
+        ...new Set(
+          [...colorPalettes, ...gradientAssets].map((p) => p.style).filter(Boolean) as string[],
+        ),
+      ].map((s) => ({ value: s, label: s })),
     [],
   );
 
-  const filteredPalettes = useMemo(() => {
-    const q = query.trim();
-    return colorPalettes.filter((p) => {
-      if (category && p.category !== category) return false;
-      if (style && p.style !== style) return false;
-      if (onlyFavorites && !isFavorite("palette", p.id)) return false;
-      if (!q) return true;
-      return p.name.includes(q) || p.tags.some((t) => t.includes(q)) || p.colors.some((c) => c.includes(q));
-    });
-  }, [query, category, style, onlyFavorites, isFavorite]);
+  const matches = (name: string, tags: string[], colors: string[]) => {
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      name.toLowerCase().includes(q) ||
+      tags.some((t) => t.toLowerCase().includes(q)) ||
+      colors.some((c) => c.toLowerCase().includes(q))
+    );
+  };
+
+  const filteredPalettes = useMemo(
+    () =>
+      colorPalettes.filter((p) => {
+        if (category && p.category !== category) return false;
+        if (style && p.style !== style) return false;
+        if (onlyFavorites && !isFavorite("palette", p.id)) return false;
+        return matches(p.name, p.tags, p.colors);
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [query, category, style, onlyFavorites, isFavorite],
+  );
+
+  const filteredGradients = useMemo(
+    () =>
+      gradientAssets.filter((g) => {
+        if (category && g.category !== category) return false;
+        if (style && g.style !== style) return false;
+        if (onlyFavorites && !isFavorite("gradient", g.id)) return false;
+        return matches(g.name, g.tags, g.colors);
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [query, category, style, onlyFavorites, isFavorite],
+  );
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -66,8 +100,20 @@ function ColorsPage() {
         <div className="w-full sm:w-64">
           <SearchInput value={query} onChange={setQuery} placeholder="ابحث بالاسم أو كود اللون…" />
         </div>
-        <FilterSelect value={category} onChange={setCategory} options={categories} placeholder="التصنيف" allLabel="كل التصنيفات" />
-        <FilterSelect value={style} onChange={setStyle} options={styles} placeholder="النمط" allLabel="كل الأنماط" />
+        <FilterSelect
+          value={category}
+          onChange={setCategory}
+          options={categories}
+          placeholder="التصنيف"
+          allLabel="كل التصنيفات"
+        />
+        <FilterSelect
+          value={style}
+          onChange={setStyle}
+          options={styles}
+          placeholder="النمط"
+          allLabel="كل الأنماط"
+        />
         <button
           onClick={() => setOnlyFavorites((f) => !f)}
           className={
@@ -80,9 +126,15 @@ function ColorsPage() {
         </button>
       </FilterBar>
 
-      <h2 className="mb-3 text-sm font-black text-foreground">لوحات الألوان</h2>
+      <h2 className="mb-3 text-sm font-black text-foreground">
+        لوحات الألوان <span className="text-muted-foreground">({filteredPalettes.length})</span>
+      </h2>
       {filteredPalettes.length === 0 ? (
-        <EmptyState icon={<Palette className="size-6" />} title="لا توجد لوحات مطابقة" description="جرّب تعديل البحث أو الفلاتر." />
+        <EmptyState
+          icon={<Palette className="size-6" />}
+          title="لا توجد لوحات مطابقة"
+          description="جرّب تعديل البحث أو الفلاتر."
+        />
       ) : (
         <AssetGrid>
           {filteredPalettes.map((p) => (
@@ -91,16 +143,18 @@ function ColorsPage() {
         </AssetGrid>
       )}
 
-      <h2 className="mb-3 mt-10 text-sm font-black text-foreground">التدرجات</h2>
-      {gradientAssets.length === 0 ? (
+      <h2 className="mb-3 mt-10 text-sm font-black text-foreground">
+        التدرجات <span className="text-muted-foreground">({filteredGradients.length})</span>
+      </h2>
+      {filteredGradients.length === 0 ? (
         <EmptyState
           icon={<Palette className="size-6" />}
-          title="لا توجد تدرجات بعد"
-          description="ستضاف مكتبة التدرجات الجاهزة للتصدير في المرحلة القادمة."
+          title="لا توجد تدرجات مطابقة"
+          description="جرّب تعديل البحث أو الفلاتر."
         />
       ) : (
         <AssetGrid>
-          {gradientAssets.map((g) => (
+          {filteredGradients.map((g) => (
             <GradientCard key={g.id} gradient={g} />
           ))}
         </AssetGrid>

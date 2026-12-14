@@ -45,7 +45,7 @@ const sections: NavSection[] = [
   },
   {
     title: "الأدوات",
-    items: [{ to: "/ideas", label: "مولّد الأفكار AI", icon: <Sparkles className="size-4" /> }],
+    items: [{ to: "/ideas", label: "مولّد الأفكار", icon: <Sparkles className="size-4" /> }],
   },
   {
     title: "مكتبتي",
@@ -86,8 +86,7 @@ function SidebarNav({ compact, onNavigate }: { compact?: boolean; onNavigate?: (
           )}
           <ul className="space-y-0.5">
             {section.items.map((item) => {
-              const active =
-                item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
+              const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
               return (
                 <li key={item.to}>
                   <Link
@@ -129,7 +128,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           collapsed ? "w-16" : "w-60",
         )}
       >
-        <div className={cn("flex h-14 items-center border-b border-border px-4", collapsed && "justify-center px-0")}>
+        <div
+          className={cn(
+            "flex h-14 items-center border-b border-border px-4",
+            collapsed && "justify-center px-0",
+          )}
+        >
           <Logo compact={collapsed} />
         </div>
         <SidebarNav compact={collapsed} />
@@ -139,7 +143,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             className="flex w-full items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             aria-label={collapsed ? "توسيع الشريط الجانبي" : "طي الشريط الجانبي"}
           >
-            {collapsed ? <PanelRightOpen className="size-4" /> : <PanelRightClose className="size-4" />}
+            {collapsed ? (
+              <PanelRightOpen className="size-4" />
+            ) : (
+              <PanelRightClose className="size-4" />
+            )}
             {!collapsed && <span>طي القائمة</span>}
           </button>
         </div>
@@ -178,7 +186,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             <Search className="size-4" />
             <span>بحث في AuroraKit…</span>
-            <kbd className="ms-auto hidden rounded border border-border px-1.5 text-[10px] sm:inline">/</kbd>
+            <kbd className="ms-auto hidden rounded border border-border px-1.5 text-[10px] sm:inline">
+              /
+            </kbd>
           </button>
         </header>
 

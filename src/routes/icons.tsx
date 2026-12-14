@@ -17,9 +17,15 @@ export const Route = createFileRoute("/icons")({
   head: () => ({
     meta: [
       { title: "مكتبة الأيقونات — AuroraKit" },
-      { name: "description", content: "تصفّح وابحث في مكتبة أيقونات AuroraKit مع فلاتر التصنيف والنمط وتحميل SVG و PNG." },
+      {
+        name: "description",
+        content: "تصفّح وابحث في مكتبة أيقونات AuroraKit مع فلاتر التصنيف والنمط وتحميل SVG و PNG.",
+      },
       { property: "og:title", content: "مكتبة الأيقونات — AuroraKit" },
-      { property: "og:description", content: "تصفّح وابحث في مكتبة أيقونات AuroraKit مع فلاتر التصنيف والنمط وتحميل SVG و PNG." },
+      {
+        property: "og:description",
+        content: "تصفّح وابحث في مكتبة أيقونات AuroraKit مع فلاتر التصنيف والنمط وتحميل SVG و PNG.",
+      },
     ],
   }),
   component: IconsPage,
@@ -79,8 +85,20 @@ function IconsPage() {
         <div className="w-full sm:w-64">
           <SearchInput value={query} onChange={setQuery} placeholder="ابحث بالاسم أو الوسم…" />
         </div>
-        <FilterSelect value={category} onChange={setCategory} options={categories} placeholder="التصنيف" allLabel="كل التصنيفات" />
-        <FilterSelect value={style} onChange={setStyle} options={styles} placeholder="النمط" allLabel="كل الأنماط" />
+        <FilterSelect
+          value={category}
+          onChange={setCategory}
+          options={categories}
+          placeholder="التصنيف"
+          allLabel="كل التصنيفات"
+        />
+        <FilterSelect
+          value={style}
+          onChange={setStyle}
+          options={styles}
+          placeholder="النمط"
+          allLabel="كل الأنماط"
+        />
         <FilterSelect
           value={sort}
           onChange={(v) => setSort(v || "newest")}
@@ -106,14 +124,22 @@ function IconsPage() {
           <button
             onClick={() => setDensity("comfortable")}
             aria-label="عرض مريح"
-            className={density === "comfortable" ? "rounded-md bg-accent p-1.5 text-foreground" : "p-1.5 text-muted-foreground"}
+            className={
+              density === "comfortable"
+                ? "rounded-md bg-accent p-1.5 text-foreground"
+                : "p-1.5 text-muted-foreground"
+            }
           >
             <LayoutGrid className="size-4" />
           </button>
           <button
             onClick={() => setDensity("compact")}
             aria-label="عرض مضغوط"
-            className={density === "compact" ? "rounded-md bg-accent p-1.5 text-foreground" : "p-1.5 text-muted-foreground"}
+            className={
+              density === "compact"
+                ? "rounded-md bg-accent p-1.5 text-foreground"
+                : "p-1.5 text-muted-foreground"
+            }
           >
             <Rows3 className="size-4" />
           </button>
@@ -123,12 +149,8 @@ function IconsPage() {
       {filtered.length === 0 ? (
         <EmptyState
           icon={<Shapes className="size-6" />}
-          title={iconAssets.length === 0 ? "لا توجد أيقونات بعد" : "لا توجد نتائج مطابقة"}
-          description={
-            iconAssets.length === 0
-              ? "ستظهر مكتبة الأيقونات هنا فور ربط ملفات الأصول الحقيقية — البحث والفلاتر جاهزة مسبقاً."
-              : "جرّب تعديل كلمات البحث أو إزالة بعض الفلاتر."
-          }
+          title="لا توجد نتائج مطابقة"
+          description={"جرّب تعديل كلمات البحث أو إزالة بعض الفلاتر."}
         />
       ) : (
         <>

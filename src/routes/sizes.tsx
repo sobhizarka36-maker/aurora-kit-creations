@@ -14,9 +14,15 @@ export const Route = createFileRoute("/sizes")({
   head: () => ({
     meta: [
       { title: "المقاسات والأبعاد — AuroraKit" },
-      { name: "description", content: "دليل مقاسات دقيق لإنستغرام وتيك توك ويوتيوب وفيسبوك ولينكدإن والطباعة." },
+      {
+        name: "description",
+        content: "دليل مقاسات دقيق لإنستغرام وتيك توك ويوتيوب وفيسبوك ولينكدإن والطباعة.",
+      },
       { property: "og:title", content: "المقاسات والأبعاد — AuroraKit" },
-      { property: "og:description", content: "دليل مقاسات دقيق لإنستغرام وتيك توك ويوتيوب وفيسبوك ولينكدإن والطباعة." },
+      {
+        property: "og:description",
+        content: "دليل مقاسات دقيق لإنستغرام وتيك توك ويوتيوب وفيسبوك ولينكدإن والطباعة.",
+      },
     ],
   }),
   component: SizesPage,
@@ -74,7 +80,11 @@ function SizesPage() {
       </FilterBar>
 
       {filtered.length === 0 ? (
-        <EmptyState icon={<Ruler className="size-6" />} title="لا توجد مقاسات مطابقة" description="جرّب تعديل البحث أو اختيار منصة أخرى." />
+        <EmptyState
+          icon={<Ruler className="size-6" />}
+          title="لا توجد مقاسات مطابقة"
+          description="جرّب تعديل البحث أو اختيار منصة أخرى."
+        />
       ) : (
         <>
           <p className="mb-3 text-xs text-muted-foreground">{filtered.length} مقاس</p>

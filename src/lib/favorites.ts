@@ -52,8 +52,7 @@ export function useFavorites() {
   }, []);
 
   const isFavorite = useCallback(
-    (type: AssetType, id: string) =>
-      favorites.some((e) => e.type === type && e.id === id),
+    (type: AssetType, id: string) => favorites.some((e) => e.type === type && e.id === id),
     [favorites],
   );
 

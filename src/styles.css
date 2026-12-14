@@ -198,3 +198,21 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.25);
 }
+
+/* Video-template generated thumbnail motion */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(28px, 18px) scale(1.18); }
+}
+@keyframes aurora-drift-slow {
+  0%, 100% { transform: translate(0, 0) scale(1.1); }
+  50% { transform: translate(-24px, -16px) scale(0.95); }
+}
+@keyframes aurora-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+.aurora-drift { animation: aurora-drift 5s ease-in-out infinite; }
+.aurora-drift-slow { animation: aurora-drift-slow 7s ease-in-out infinite; }
+.aurora-pulse { animation: aurora-pulse 1.6s ease-in-out infinite; }
+.aurora-rise { animation: aurora-rise 0.7s ease-out both; }

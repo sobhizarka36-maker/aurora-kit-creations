@@ -3,13 +3,7 @@
  * data source (local JSON, static folders, API, or database).
  */
 
-export type AssetType =
-  | "icon"
-  | "video-template"
-  | "palette"
-  | "gradient"
-  | "dimension"
-  | "idea";
+export type AssetType = "icon" | "video-template" | "palette" | "gradient" | "dimension" | "idea";
 
 export interface BaseAsset {
   id: string;
@@ -21,7 +15,9 @@ export interface BaseAsset {
 export interface IconAsset extends BaseAsset {
   name: string;
   category: string;
-  style: string; // e.g. "outline" | "filled" | "duotone"
+  style: string; // "خطي" | "ممتلئ" | "عريض"
+  /** Key into lucide-react's `icons` export, e.g. "Heart". Rendered as real SVG. */
+  lucideName?: string;
   preview?: string; // URL to preview image
   svg?: string; // raw SVG markup or URL
   png?: string; // URL to transparent PNG
@@ -35,6 +31,16 @@ export interface VideoTemplate extends BaseAsset {
   downloadUrl?: string;
   aspectRatio: string; // e.g. "9:16"
   duration: number; // seconds
+  /** Arabic description of what the template does. */
+  description?: string;
+  /** Target platform label, e.g. "ريلز إنستغرام". */
+  platform?: string;
+  /** Two/three HEX colors used to render the generated thumbnail. */
+  gradient?: string[];
+  /** Opening hook line shown in the preview. */
+  hook?: string;
+  /** Storyboard scenes, in order. */
+  scenes?: string[];
 }
 
 export interface ColorPalette extends BaseAsset {
