@@ -72,6 +72,7 @@ function Dashboard() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedIcon, setSelectedIcon] = useState<IconAsset | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<VideoTemplate | null>(null);
+  const [videoAutoPlay, setVideoAutoPlay] = useState(false);
   const recent = useRecentlyViewed();
 
   const featuredIcons = useMemo(() => iconAssets.filter((_, i) => i % 17 === 0).slice(0, 8), []);
@@ -99,7 +100,8 @@ function Dashboard() {
     setSelectedIcon(icon);
     trackView({ assetId: icon.id, assetType: "icon", title: icon.name, href: "/icons" });
   };
-  const openVideo = (t: VideoTemplate) => {
+  const openVideo = (t: VideoTemplate, autoPlay = false) => {
+    setVideoAutoPlay(autoPlay);
     setSelectedVideo(t);
     trackView({
       assetId: t.id,
@@ -261,7 +263,11 @@ function Dashboard() {
 
       <GlobalSearch open={searchOpen} onOpenChange={setSearchOpen} />
       <IconPreviewModal icon={selectedIcon} onClose={() => setSelectedIcon(null)} />
-      <VideoPreviewModal template={selectedVideo} onClose={() => setSelectedVideo(null)} />
+      <VideoPreviewModal
+        template={selectedVideo}
+        autoPlay={videoAutoPlay}
+        onClose={() => setSelectedVideo(null)}
+      />
     </div>
   );
 }

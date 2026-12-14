@@ -34,6 +34,7 @@ function FavoritesPage() {
   const { favorites } = useFavorites();
   const [selectedIcon, setSelectedIcon] = useState<IconAsset | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<VideoTemplate | null>(null);
+  const [videoAutoPlay, setVideoAutoPlay] = useState(false);
 
   const favIcons = iconAssets.filter((i) =>
     favorites.some((f) => f.type === "icon" && f.id === i.id),
@@ -115,7 +116,14 @@ function FavoritesPage() {
               </h2>
               <AssetGrid>
                 {favVideos.map((t) => (
-                  <VideoTemplateCard key={t.id} template={t} onPreview={setSelectedVideo} />
+                  <VideoTemplateCard
+                    key={t.id}
+                    template={t}
+                    onPreview={(t, play) => {
+                      setVideoAutoPlay(Boolean(play));
+                      setSelectedVideo(t);
+                    }}
+                  />
                 ))}
               </AssetGrid>
             </section>
@@ -177,7 +185,11 @@ function FavoritesPage() {
       )}
 
       <IconPreviewModal icon={selectedIcon} onClose={() => setSelectedIcon(null)} />
-      <VideoPreviewModal template={selectedVideo} onClose={() => setSelectedVideo(null)} />
+      <VideoPreviewModal
+        template={selectedVideo}
+        autoPlay={videoAutoPlay}
+        onClose={() => setSelectedVideo(null)}
+      />
     </div>
   );
 }

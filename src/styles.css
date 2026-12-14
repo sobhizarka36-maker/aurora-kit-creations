@@ -216,3 +216,7 @@
 .aurora-drift-slow { animation: aurora-drift-slow 7s ease-in-out infinite; }
 .aurora-pulse { animation: aurora-pulse 1.6s ease-in-out infinite; }
 .aurora-rise { animation: aurora-rise 0.7s ease-out both; }
+@keyframes aurora-pan {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}

@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FavoriteButton } from "@/components/favorite-button";
 import { IconGlyph } from "@/components/icon-glyph";
-import { VideoThumbnail } from "@/components/video-thumbnail";
+import { VideoPlayer } from "@/components/video-player";
 import { serializeIconSvg, downloadIconSvg, downloadIconPng } from "@/lib/icon-export";
 import { downloadTemplateBrief } from "@/lib/video-brief";
 import type { IconAsset, VideoTemplate } from "@/lib/types";
@@ -107,9 +107,11 @@ export function IconPreviewModal({
 
 export function VideoPreviewModal({
   template,
+  autoPlay = false,
   onClose,
 }: {
   template: VideoTemplate | null;
+  autoPlay?: boolean;
   onClose: () => void;
 }) {
   if (!template) return null;
@@ -140,7 +142,7 @@ export function VideoPreviewModal({
               className="size-full object-cover"
             />
           ) : (
-            <VideoThumbnail template={template} animated />
+            <VideoPlayer key={template.id} template={template} autoPlay={autoPlay} />
           )}
         </div>
 

@@ -56,6 +56,7 @@ function VideoTemplatesPage() {
   const [sort, setSort] = useState("newest");
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [selected, setSelected] = useState<VideoTemplate | null>(null);
+  const [autoPlay, setAutoPlay] = useState(false);
   const { isFavorite } = useFavorites();
 
   const filtered = useMemo(() => {
@@ -77,7 +78,8 @@ function VideoTemplatesPage() {
     );
   }, [query, category, aspect, duration, sort, onlyFavorites, isFavorite]);
 
-  const preview = (t: VideoTemplate) => {
+  const preview = (t: VideoTemplate, play = false) => {
+    setAutoPlay(play);
     setSelected(t);
     trackView({
       assetId: t.id,
@@ -167,7 +169,11 @@ function VideoTemplatesPage() {
         </>
       )}
 
-      <VideoPreviewModal template={selected} onClose={() => setSelected(null)} />
+      <VideoPreviewModal
+        template={selected}
+        autoPlay={autoPlay}
+        onClose={() => setSelected(null)}
+      />
     </div>
   );
 }

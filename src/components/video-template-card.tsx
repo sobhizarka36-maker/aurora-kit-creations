@@ -10,7 +10,7 @@ export function VideoTemplateCard({
   onPreview,
 }: {
   template: VideoTemplate;
-  onPreview: (t: VideoTemplate) => void;
+  onPreview: (t: VideoTemplate, autoPlay?: boolean) => void;
 }) {
   const aspectClass =
     template.aspectRatio === "9:16"
@@ -29,7 +29,10 @@ export function VideoTemplateCard({
       <div className={`relative ${aspectClass} bg-accent/30`}>
         <button
           type="button"
-          onClick={() => onPreview(template)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onPreview(template, true);
+          }}
           aria-label={`معاينة قالب ${template.title}`}
           className="block size-full cursor-pointer"
         >
@@ -78,7 +81,10 @@ export function VideoTemplateCard({
         )}
         <div className="mt-2.5 flex gap-1.5 sm:mt-3 sm:gap-2">
           <button
-            onClick={() => onPreview(template)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onPreview(template, true);
+            }}
             className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border py-1.5 text-xs font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
           >
             <Play className="size-3" /> معاينة
