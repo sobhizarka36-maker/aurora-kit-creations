@@ -22,24 +22,34 @@ export function VideoTemplateCard({
           : "aspect-video";
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/40">
+    <div
+      onClick={() => onPreview(template)}
+      className="group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/40"
+    >
       <div className={`relative ${aspectClass} bg-accent/30`}>
-        {template.thumbnail ? (
-          <img
-            src={template.thumbnail}
-            alt={template.title}
-            loading="lazy"
-            decoding="async"
-            className="size-full object-cover"
-          />
-        ) : (
-          <VideoThumbnail template={template} />
-        )}
-        <span className="absolute bottom-2 start-2 flex items-center gap-1 rounded-md bg-background/80 px-1.5 py-0.5 text-[10px] font-bold text-foreground backdrop-blur">
+        <button
+          type="button"
+          onClick={() => onPreview(template)}
+          aria-label={`معاينة قالب ${template.title}`}
+          className="block size-full cursor-pointer"
+        >
+          {template.thumbnail ? (
+            <img
+              src={template.thumbnail}
+              alt={template.title}
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover"
+            />
+          ) : (
+            <VideoThumbnail template={template} />
+          )}
+        </button>
+        <span className="pointer-events-none absolute bottom-2 start-2 flex items-center gap-1 rounded-md bg-background/80 px-1.5 py-0.5 text-[10px] font-bold text-foreground backdrop-blur">
           <Clock className="size-3" /> {template.duration}s
         </span>
         <span
-          className="absolute bottom-2 end-2 rounded-md bg-background/80 px-1.5 py-0.5 text-[10px] font-bold text-foreground backdrop-blur"
+          className="pointer-events-none absolute bottom-2 end-2 rounded-md bg-background/80 px-1.5 py-0.5 text-[10px] font-bold text-foreground backdrop-blur"
           dir="ltr"
         >
           {template.aspectRatio}
@@ -48,7 +58,7 @@ export function VideoTemplateCard({
           type="video-template"
           id={template.id}
           title={template.title}
-          className="absolute end-2 top-2 opacity-0 transition-opacity group-hover:opacity-100"
+          className="absolute end-2 top-2 z-10 opacity-0 transition-opacity group-hover:opacity-100 max-sm:opacity-70"
         />
       </div>
       <div className="p-3 sm:p-4">
@@ -74,7 +84,8 @@ export function VideoTemplateCard({
             <Play className="size-3" /> معاينة
           </button>
           <button
-            onClick={() => {
+            onClick={(e) => {
+              e.stopPropagation();
               downloadTemplateBrief(template);
               toast.success("تم تنزيل موجز القالب — جاهز للتنفيذ في Canva");
             }}
