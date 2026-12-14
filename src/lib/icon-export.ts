@@ -3,10 +3,10 @@ import type { IconAsset } from "./types";
 
 /**
  * Serialize the rendered <svg> inside `root` into a standalone SVG
- * document (explicit size + color), ready to paste into Canva/Figma
- * or save as a file.
+ * document (explicit size), ready to paste into Canva/Figma or save
+ * as a file. Icons are 3D, so gradients/shadows are always kept as-is.
  */
-export function serializeIconSvg(root: HTMLElement | null, color = "#111827"): string | null {
+export function serializeIconSvg(root: HTMLElement | null): string | null {
   const svg = root?.querySelector("svg");
   if (!svg) return null;
   const clone = svg.cloneNode(true) as SVGSVGElement;
@@ -14,18 +14,11 @@ export function serializeIconSvg(root: HTMLElement | null, color = "#111827"): s
   clone.setAttribute("width", "512");
   clone.setAttribute("height", "512");
   clone.removeAttribute("class");
-  // 3D icons carry their own gradients/shadows — never flatten them.
-  if (!clone.hasAttribute("data-ak-3d")) {
-    clone.setAttribute("stroke", color);
-    const fill = clone.getAttribute("fill");
-    if (fill && fill !== "none") clone.setAttribute("fill", color);
-    clone.removeAttribute("fill-opacity");
-  }
   return new XMLSerializer().serializeToString(clone);
 }
 
-export function downloadIconSvg(root: HTMLElement | null, icon: IconAsset, color?: string) {
-  const markup = serializeIconSvg(root, color);
+export function downloadIconSvg(root: HTMLElement | null, icon: IconAsset) {
+  const markup = serializeIconSvg(root);
   if (!markup) return false;
   downloadBlob(new Blob([markup], { type: "image/svg+xml;charset=utf-8" }), `${icon.id}.svg`, {
     type: "icon",
@@ -37,12 +30,8 @@ export function downloadIconSvg(root: HTMLElement | null, icon: IconAsset, color
 }
 
 /** Rasterize the icon to a transparent PNG (512×512) and download it. */
-export async function downloadIconPng(
-  root: HTMLElement | null,
-  icon: IconAsset,
-  color?: string,
-): Promise<boolean> {
-  const markup = serializeIconSvg(root, color);
+export async function downloadIconPng(root: HTMLElement | null, icon: IconAsset): Promise<boolean> {
+  const markup = serializeIconSvg(root);
   if (!markup) return false;
   const svgUrl = URL.createObjectURL(new Blob([markup], { type: "image/svg+xml;charset=utf-8" }));
   try {

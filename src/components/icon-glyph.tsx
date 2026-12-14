@@ -87,9 +87,9 @@ function IconGlyph3D({ icon, className }: { icon: IconAsset; className: string }
 }
 
 /**
- * Renders an icon asset as a real inline SVG (via lucide-react),
- * honouring the asset's style: خطي (outline), عريض (bold stroke),
- * ممتلئ (filled), ثلاثي الأبعاد (layered gradient 3D).
+ * Renders an icon asset as a real inline SVG (via lucide-react).
+ * Every icon in the library is ثلاثي الأبعاد (layered gradient 3D),
+ * coloured by its category palette.
  */
 export function IconGlyph({
   icon,
@@ -99,20 +99,7 @@ export function IconGlyph({
   className?: string;
 }) {
   if (icon.lucideName) {
-    if (icon.style === "ثلاثي الأبعاد") {
-      return <IconGlyph3D icon={icon} className={className} />;
-    }
-    const Cmp = icons[icon.lucideName as keyof typeof icons] ?? Shapes;
-    const filled = icon.style === "ممتلئ";
-    return (
-      <Cmp
-        className={className}
-        strokeWidth={icon.style === "عريض" ? 2.6 : 1.8}
-        fill={filled ? "currentColor" : "none"}
-        fillOpacity={filled ? 0.9 : undefined}
-        aria-hidden
-      />
-    );
+    return <IconGlyph3D icon={icon} className={className} />;
   }
   if (icon.preview) {
     return (

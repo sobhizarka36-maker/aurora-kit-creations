@@ -19,12 +19,14 @@ export const Route = createFileRoute("/icons")({
       { title: "مكتبة الأيقونات — AuroraKit" },
       {
         name: "description",
-        content: "تصفّح وابحث في مكتبة أيقونات AuroraKit مع فلاتر التصنيف والنمط وتحميل SVG و PNG.",
+        content:
+          "تصفّح وابحث في مكتبة أيقونات AuroraKit ثلاثية الأبعاد مع فلتر التصنيف وتحميل SVG و PNG.",
       },
       { property: "og:title", content: "مكتبة الأيقونات — AuroraKit" },
       {
         property: "og:description",
-        content: "تصفّح وابحث في مكتبة أيقونات AuroraKit مع فلاتر التصنيف والنمط وتحميل SVG و PNG.",
+        content:
+          "تصفّح وابحث في مكتبة أيقونات AuroraKit ثلاثية الأبعاد مع فلتر التصنيف وتحميل SVG و PNG.",
       },
     ],
   }),
@@ -34,7 +36,6 @@ export const Route = createFileRoute("/icons")({
 function IconsPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
-  const [style, setStyle] = useState("");
   const [sort, setSort] = useState("newest");
   const [density, setDensity] = useState<GridDensity>("comfortable");
   const [onlyFavorites, setOnlyFavorites] = useState(false);
@@ -45,28 +46,24 @@ function IconsPage() {
     () => [...new Set(iconAssets.map((i) => i.category))].map((c) => ({ value: c, label: c })),
     [],
   );
-  const styles = useMemo(
-    () => [...new Set(iconAssets.map((i) => i.style))].map((s) => ({ value: s, label: s })),
-    [],
-  );
-
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = iconAssets.filter((i) => {
       if (category && i.category !== category) return false;
-      if (style && i.style !== style) return false;
       if (onlyFavorites && !isFavorite("icon", i.id)) return false;
       if (!q) return true;
       return (
         i.name.toLowerCase().includes(q) ||
         i.category.toLowerCase().includes(q) ||
+        i.style.includes(q) ||
+        (q === "3d" && i.style === "ثلاثي الأبعاد") ||
         i.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
     return [...list].sort((a, b) =>
       sort === "name" ? a.name.localeCompare(b.name) : b.createdAt.localeCompare(a.createdAt),
     );
-  }, [query, category, style, sort, onlyFavorites, isFavorite]);
+  }, [query, category, sort, onlyFavorites, isFavorite]);
 
   const openIcon = (icon: IconAsset) => {
     setSelected(icon);
@@ -78,7 +75,7 @@ function IconsPage() {
       <PageHeader
         title="مكتبة الأيقونات"
         count={iconAssets.length}
-        description="أيقونات متجهة عالية الجودة قابلة للنسخ والتحميل بصيغتي SVG و PNG."
+        description="أيقونات ثلاثية الأبعاد ملوّنة حسب التصنيف، قابلة للنسخ والتحميل بصيغتي SVG و PNG مع الحفاظ على التدرجات والظلال."
       />
 
       <FilterBar>
@@ -91,13 +88,6 @@ function IconsPage() {
           options={categories}
           placeholder="التصنيف"
           allLabel="كل التصنيفات"
-        />
-        <FilterSelect
-          value={style}
-          onChange={setStyle}
-          options={styles}
-          placeholder="النمط"
-          allLabel="كل الأنماط"
         />
         <FilterSelect
           value={sort}

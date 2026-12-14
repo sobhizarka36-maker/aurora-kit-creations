@@ -15,7 +15,7 @@ export interface BaseAsset {
 export interface IconAsset extends BaseAsset {
   name: string;
   category: string;
-  style: string; // "خطي" | "ممتلئ" | "عريض" | "ثلاثي الأبعاد"
+  style: "ثلاثي الأبعاد"; // every icon in the library is rendered 3D
   /** Key into lucide-react's `icons` export, e.g. "Heart". Rendered as real SVG. */
   lucideName?: string;
   preview?: string; // URL to preview image

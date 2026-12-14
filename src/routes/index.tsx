@@ -138,7 +138,7 @@ function Dashboard() {
             to="/icons"
             icon={<Shapes className="size-5" />}
             title="الأيقونات"
-            description={`${iconAssets.length} أيقونة SVG وPNG قابلة للبحث والتصفية والتنزيل.`}
+            description={`${iconAssets.length} أيقونة ثلاثية الأبعاد SVG وPNG قابلة للبحث والتصفية والتنزيل.`}
           />
           <QuickActionCard
             to="/video-templates"

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Copy, Download, FileCode, Clapperboard } from "lucide-react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -9,17 +9,6 @@ import { serializeIconSvg, downloadIconSvg, downloadIconPng } from "@/lib/icon-e
 import { downloadTemplateBrief } from "@/lib/video-brief";
 import type { IconAsset, VideoTemplate } from "@/lib/types";
 
-const ICON_COLORS = [
-  "#111827",
-  "#ffffff",
-  "#3ff5d4",
-  "#ff7e6b",
-  "#f9f871",
-  "#8b5cf6",
-  "#ec4899",
-  "#f59e0b",
-];
-
 export function IconPreviewModal({
   icon,
   onClose,
@@ -28,11 +17,10 @@ export function IconPreviewModal({
   onClose: () => void;
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const [color, setColor] = useState(ICON_COLORS[2]);
   if (!icon) return null;
 
   const copySvg = () => {
-    const markup = serializeIconSvg(stageRef.current, color);
+    const markup = serializeIconSvg(stageRef.current);
     if (!markup) {
       toast.error("تعذّر توليد SVG لهذه الأيقونة");
       return;
@@ -50,33 +38,13 @@ export function IconPreviewModal({
         <div
           ref={stageRef}
           className="flex aspect-square max-h-56 items-center justify-center rounded-xl bg-accent/30 p-8"
-          style={{ color }}
         >
           <IconGlyph icon={icon} className="size-32" />
         </div>
 
-        {icon.style === "ثلاثي الأبعاد" ? (
-          <p className="text-xs text-muted-foreground">
-            أيقونة ثلاثية الأبعاد بألوانها الأصلية — النسخ والتنزيل يحافظان على التدرجات والظلال.
-          </p>
-        ) : (
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-muted-foreground">لون التصدير:</span>
-            <div className="flex gap-1.5" dir="ltr">
-              {ICON_COLORS.map((c) => (
-                <button
-                  key={c}
-                  onClick={() => setColor(c)}
-                  aria-label={`لون ${c}`}
-                  className={`size-6 rounded-full border transition-transform hover:scale-110 ${
-                    color === c ? "border-primary ring-2 ring-primary/40" : "border-border"
-                  }`}
-                  style={{ backgroundColor: c }}
-                />
-              ))}
-            </div>
-          </div>
-        )}
+        <p className="text-xs text-muted-foreground">
+          أيقونة ثلاثية الأبعاد بألوانها الأصلية — النسخ والتنزيل يحافظان على التدرجات والظلال.
+        </p>
 
         <div className="flex flex-wrap gap-1.5">
           <span className="rounded-full bg-accent px-2.5 py-1 text-xs text-muted-foreground">
@@ -104,7 +72,7 @@ export function IconPreviewModal({
           </button>
           <button
             onClick={() => {
-              if (downloadIconSvg(stageRef.current, icon, color)) toast.success("تم تنزيل ملف SVG");
+              if (downloadIconSvg(stageRef.current, icon)) toast.success("تم تنزيل ملف SVG");
             }}
             className="flex items-center justify-center gap-1.5 rounded-lg border border-border py-2 text-xs font-bold text-foreground transition-colors hover:border-primary/40"
           >
@@ -112,7 +80,7 @@ export function IconPreviewModal({
           </button>
           <button
             onClick={async () => {
-              if (await downloadIconPng(stageRef.current, icon, color))
+              if (await downloadIconPng(stageRef.current, icon))
                 toast.success("تم تنزيل PNG بخلفية شفافة");
               else toast.error("تعذّر توليد PNG");
             }}
