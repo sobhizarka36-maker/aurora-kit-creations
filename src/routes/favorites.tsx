@@ -101,9 +101,9 @@ function FavoritesPage() {
               <h2 className="mb-3 text-sm font-black text-foreground">
                 الأيقونات ({favIcons.length})
               </h2>
-              <AssetGrid density="compact">
+              <AssetGrid density="compact" variant="icons">
                 {favIcons.map((icon) => (
-                  <IconCard key={icon.id} icon={icon} onOpen={setSelectedIcon} />
+                  <IconCard key={icon.id} icon={icon} onOpen={setSelectedIcon} density="compact" />
                 ))}
               </AssetGrid>
             </section>
@@ -161,7 +161,7 @@ function FavoritesPage() {
               <h2 className="mb-3 text-sm font-black text-foreground">
                 الأفكار المحفوظة ({favIdeas.length})
               </h2>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
                 {favIdeas.map((f) => (
                   <div key={f.id} className="rounded-2xl border border-border bg-card p-4">
                     <p className="text-sm font-bold leading-6 text-foreground">{f.title}</p>

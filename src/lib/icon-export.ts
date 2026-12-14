@@ -14,10 +14,13 @@ export function serializeIconSvg(root: HTMLElement | null, color = "#111827"): s
   clone.setAttribute("width", "512");
   clone.setAttribute("height", "512");
   clone.removeAttribute("class");
-  clone.setAttribute("stroke", color);
-  const fill = clone.getAttribute("fill");
-  if (fill && fill !== "none") clone.setAttribute("fill", color);
-  clone.removeAttribute("fill-opacity");
+  // 3D icons carry their own gradients/shadows — never flatten them.
+  if (!clone.hasAttribute("data-ak-3d")) {
+    clone.setAttribute("stroke", color);
+    const fill = clone.getAttribute("fill");
+    if (fill && fill !== "none") clone.setAttribute("fill", color);
+    clone.removeAttribute("fill-opacity");
+  }
   return new XMLSerializer().serializeToString(clone);
 }
 

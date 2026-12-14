@@ -133,7 +133,7 @@ function Dashboard() {
       {/* Quick access */}
       <section className="mb-10">
         <SectionTitle icon={<Wand2 className="size-5" />} title="وصول سريع" />
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
           <QuickActionCard
             to="/icons"
             icon={<Shapes className="size-5" />}
@@ -170,9 +170,9 @@ function Dashboard() {
       {/* Featured */}
       <section className="mb-10">
         <SectionTitle icon={<TrendingUp className="size-5" />} title="مختارات مميزة" />
-        <AssetGrid density="compact" className="mb-4">
+        <AssetGrid density="compact" variant="icons" className="mb-4">
           {featuredIcons.map((icon) => (
-            <IconCard key={icon.id} icon={icon} onOpen={openIcon} />
+            <IconCard key={icon.id} icon={icon} onOpen={openIcon} density="compact" />
           ))}
         </AssetGrid>
         <AssetGrid>
@@ -210,7 +210,7 @@ function Dashboard() {
             description="الأصول التي تفتحها ستظهر هنا لتعود إليها بسرعة."
           />
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
             {recent.slice(0, 6).map((r) => (
               <Link
                 key={`${r.assetType}-${r.assetId}`}
@@ -230,12 +230,12 @@ function Dashboard() {
       {/* Quick tools */}
       <section>
         <SectionTitle icon={<Sparkles className="size-5" />} title="أدوات سريعة" />
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
           <Link
             to="/colors"
-            className="rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40"
+            className="rounded-2xl border border-border bg-card p-3 transition-colors hover:border-primary/40 sm:p-4"
           >
-            <p className="text-sm font-bold text-foreground">لوحات ألوان وتدرجات</p>
+            <p className="text-xs font-bold text-foreground sm:text-sm">لوحات ألوان وتدرجات</p>
             <p className="mt-1 text-xs text-muted-foreground">
               {colorPalettes.length} لوحة و{gradientAssets.length} تدرجًا جاهزة الآن
             </p>

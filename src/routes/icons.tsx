@@ -155,9 +155,9 @@ function IconsPage() {
       ) : (
         <>
           <p className="mb-3 text-xs text-muted-foreground">{filtered.length} نتيجة</p>
-          <AssetGrid density={density}>
+          <AssetGrid density={density} variant="icons">
             {filtered.map((icon) => (
-              <IconCard key={icon.id} icon={icon} onOpen={openIcon} />
+              <IconCard key={icon.id} icon={icon} onOpen={openIcon} density={density} />
             ))}
           </AssetGrid>
         </>

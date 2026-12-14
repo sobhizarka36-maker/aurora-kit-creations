@@ -64,7 +64,7 @@ function RecentPage() {
           }
         />
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
           {recent.map((r) => (
             <Link
               key={`${r.assetType}-${r.assetId}-${r.timestamp}`}

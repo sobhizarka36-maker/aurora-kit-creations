@@ -11,17 +11,22 @@ function ratio(w: number, h: number) {
 
 export function DimensionCard({ preset }: { preset: DimensionPreset }) {
   return (
-    <div className="group relative rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40">
+    <div className="group relative rounded-2xl border border-border bg-card p-3 sm:p-4 transition-colors hover:border-primary/40">
       <div className="mb-3 flex items-start justify-between gap-2">
         <div>
-          <h3 className="text-sm font-bold text-foreground">{preset.name}</h3>
+          <h3
+            className="truncate text-[13px] font-bold text-foreground sm:text-sm"
+            title={preset.name}
+          >
+            {preset.name}
+          </h3>
           <p className="mt-0.5 text-xs text-muted-foreground">{preset.platform}</p>
         </div>
         <FavoriteButton type="dimension" id={preset.id} title={preset.name} />
       </div>
 
       {/* Mini ratio preview */}
-      <div className="mb-3 flex h-16 items-center justify-center rounded-lg bg-accent/50">
+      <div className="mb-2.5 flex h-12 items-center justify-center rounded-lg bg-accent/50 sm:mb-3 sm:h-16">
         <div
           className="rounded-sm border-2 border-primary/60 bg-primary/10"
           style={{
@@ -34,7 +39,7 @@ export function DimensionCard({ preset }: { preset: DimensionPreset }) {
       </div>
 
       <div className="flex items-center justify-between">
-        <span className="font-mono text-xs text-foreground" dir="ltr">
+        <span className="font-mono text-[11px] text-foreground sm:text-xs" dir="ltr">
           {preset.width} × {preset.height}
         </span>
         <span

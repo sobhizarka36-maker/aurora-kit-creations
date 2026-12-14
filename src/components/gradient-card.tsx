@@ -36,7 +36,7 @@ export function GradientCard({ gradient }: { gradient: GradientAsset }) {
   };
   return (
     <div className="group overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/40">
-      <div className="relative h-28" style={{ background: gradient.css }}>
+      <div className="relative h-20 sm:h-28" style={{ background: gradient.css }}>
         <FavoriteButton
           type="gradient"
           id={gradient.id}
@@ -55,7 +55,7 @@ export function GradientCard({ gradient }: { gradient: GradientAsset }) {
           ))}
         </div>
       </div>
-      <div className="p-4">
+      <div className="p-3 sm:p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h3 className="truncate text-sm font-bold text-foreground">{gradient.name}</h3>
           <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-muted-foreground">

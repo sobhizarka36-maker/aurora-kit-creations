@@ -55,22 +55,28 @@ export function IconPreviewModal({
           <IconGlyph icon={icon} className="size-32" />
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-muted-foreground">لون التصدير:</span>
-          <div className="flex gap-1.5" dir="ltr">
-            {ICON_COLORS.map((c) => (
-              <button
-                key={c}
-                onClick={() => setColor(c)}
-                aria-label={`لون ${c}`}
-                className={`size-6 rounded-full border transition-transform hover:scale-110 ${
-                  color === c ? "border-primary ring-2 ring-primary/40" : "border-border"
-                }`}
-                style={{ backgroundColor: c }}
-              />
-            ))}
+        {icon.style === "ثلاثي الأبعاد" ? (
+          <p className="text-xs text-muted-foreground">
+            أيقونة ثلاثية الأبعاد بألوانها الأصلية — النسخ والتنزيل يحافظان على التدرجات والظلال.
+          </p>
+        ) : (
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-muted-foreground">لون التصدير:</span>
+            <div className="flex gap-1.5" dir="ltr">
+              {ICON_COLORS.map((c) => (
+                <button
+                  key={c}
+                  onClick={() => setColor(c)}
+                  aria-label={`لون ${c}`}
+                  className={`size-6 rounded-full border transition-transform hover:scale-110 ${
+                    color === c ? "border-primary ring-2 ring-primary/40" : "border-border"
+                  }`}
+                  style={{ backgroundColor: c }}
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="flex flex-wrap gap-1.5">
           <span className="rounded-full bg-accent px-2.5 py-1 text-xs text-muted-foreground">

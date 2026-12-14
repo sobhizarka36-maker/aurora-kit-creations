@@ -33,7 +33,7 @@ export function ColorCard({ palette }: { palette: ColorPalette }) {
         })
       }
     >
-      <div className="relative flex h-24">
+      <div className="relative flex h-16 sm:h-24">
         {palette.colors.map((c) => (
           <button
             key={c}
@@ -50,10 +50,15 @@ export function ColorCard({ palette }: { palette: ColorPalette }) {
           className="absolute end-2 top-2 opacity-0 transition-opacity group-hover:opacity-100"
         />
       </div>
-      <div className="p-4">
-        <div className="mb-2 flex items-center justify-between">
-          <h3 className="text-sm font-bold text-foreground">{palette.name}</h3>
-          <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
+      <div className="p-3 sm:p-4">
+        <div className="mb-2 flex items-center justify-between gap-1.5">
+          <h3
+            className="truncate text-[13px] font-bold text-foreground sm:text-sm"
+            title={palette.name}
+          >
+            {palette.name}
+          </h3>
+          <span className="shrink-0 rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold text-muted-foreground sm:px-2">
             {palette.category}
           </span>
         </div>

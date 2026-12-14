@@ -51,17 +51,22 @@ export function VideoTemplateCard({
           className="absolute end-2 top-2 opacity-0 transition-opacity group-hover:opacity-100"
         />
       </div>
-      <div className="p-4">
-        <h3 className="truncate text-sm font-bold text-foreground">{template.title}</h3>
+      <div className="p-3 sm:p-4">
+        <h3
+          className="truncate text-[13px] font-bold text-foreground sm:text-sm"
+          title={template.title}
+        >
+          {template.title}
+        </h3>
         <p className="mt-0.5 text-xs text-muted-foreground">
           {template.platform ?? template.category}
         </p>
         {template.description && (
-          <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted-foreground">
+          <p className="mt-1.5 line-clamp-2 text-[11px] leading-4 text-muted-foreground sm:mt-2 sm:text-xs sm:leading-5">
             {template.description}
           </p>
         )}
-        <div className="mt-3 flex gap-2">
+        <div className="mt-2.5 flex gap-1.5 sm:mt-3 sm:gap-2">
           <button
             onClick={() => onPreview(template)}
             className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border py-1.5 text-xs font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
